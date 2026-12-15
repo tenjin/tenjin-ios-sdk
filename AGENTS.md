@@ -54,7 +54,7 @@ API changes are not made here: the SDK is built elsewhere and arrives as a new x
   - With an unchanged version it fails at "Ensure tag does not already exist", which is expected noise for a metadata-only podspec edit.
   - With a new version it tags, publishes a GitHub Release and runs `pod trunk push`. A trunk version cannot be re-pushed, so never bump `s.version` by hand.
 - **Release-notes extraction only matches the legacy format.** The `awk` in `release.yml` expects `vX.Y.Z` followed by `----` and `- ` bullets. Newer entries are generated as `## [X.Y.Z](...)` with `*` bullets, so the extracted GitHub Release body is empty. Fix this in the workflow (a `ci:` PR), not by rewriting `RELEASE_NOTES.md`.
-- **Generated release-note entries are not hand-edited.** That covers their compare/commit links too.
+- **Generated release-note entries are not hand-edited.** That covers their compare/commit links too. The one exception: a maintainer may correct a wrong entry on an open release PR's branch before it merges.
 - **Keep the trunk timeout fallback.** The CocoaPods/Specs lookup after a failed `pod trunk push` handles trunk timing out after the spec was already published. Removing it brings back the failed-duplicate retries.
 - **Don't raise `s.platform` to make local lint pass.** It raises the minimum iOS version for every customer and is a release decision.
 - **`s.xcconfig` sets both `OTHER_LINKER_FLAGS` and `OTHER_LDFLAGS`.** Xcode only reads `OTHER_LDFLAGS`. Changing either alters every pod customer's link, so it is not a cleanup.
