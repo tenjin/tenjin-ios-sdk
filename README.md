@@ -58,7 +58,7 @@ The guide walks the assistant through the complete integration. For more details
 If you use pods, add `pod 'TenjinSDK'` to your `Podfile` then run `pod install` and skip to step 4 under Steps for Objective-C projects.
 
 ## Swift Package Manager
-If you use SPM, add Tenjin’s SDK package through Xcode with this repository [here](https://github.com/tenjin/tenjin-ios-sdk) and skip to step 4 under Steps for Swift projects.
+If you use SPM, add Tenjin’s SDK package through Xcode with this repository [here](https://github.com/tenjin/tenjin-ios-sdk) and skip to step 4 under Steps for Swift projects. If your app includes Google's on-device conversion SDK (directly or through Firebase Analytics), also add the `-ObjC` linker flag: see [Google Ads On-Device Conversion Measurement][46].
 
 1. Download the latest SDK release [here][38].
 
@@ -304,6 +304,9 @@ Tenjin iOS SDK v1.14.8+ collects Google's on-device conversion data automaticall
     - Swift Package Manager: add `https://github.com/googleads/google-ads-on-device-conversion-ios-sdk`.
 
     If your app uses Firebase Analytics, it already includes `GoogleAdsOnDeviceConversion` (check `Podfile.lock` or `Package.resolved`): don't add it again.
+
+    > [!IMPORTANT]
+    > With Swift Package Manager, add `-ObjC` to **Other Linker Flags** in your app target's Build Settings, whether you added Google's package yourself or it came with Firebase. Google ships it as a static library, and without this flag Xcode leaves it out of your app, so Tenjin can't send `omd_info`. CocoaPods adds the flag for you.
 
 2. Google's SDK needs a moment after Tenjin is initialized to produce its data. Call the first `connect` at least 3 seconds after initialization:
 
