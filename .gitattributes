@@ -2,3 +2,5 @@ Gemfile export-ignore
 Gemfile.lock export-ignore
 Rakefile export-ignore
 .gitattributes export-ignore
+AGENTS.md export-ignore
+CLAUDE.md export-ignore
