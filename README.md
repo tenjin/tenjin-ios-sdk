@@ -29,6 +29,7 @@ The guide walks the assistant through the complete integration. For more details
 	- [Tenjin initialization with ATTrackingManager][2]
 		- [Displaying an ATT permission prompt][3]
 			- [Configuring a user tracking description][4]
+		- [Privacy manifest and apps without ATT][47]
 	- [SKAdNetwork and Conversion value][5]
 		- [SKAdNetwork and iOS 15+ Advertiser Postbacks][6]
 	- [Google Ads On-Device Conversion Measurement (ICM / ODM)][46]
@@ -234,6 +235,10 @@ Apple requires a description for the ATT permission prompt. You need to set the 
 
 > [!NOTE]
 > Apple provides specific [app store guidelines][20] that define acceptable use and messaging for all end-user facing privacy-related features. Tenjin does not provide legal advice. Therefore, the information on this page is not a substitute for seeking your own legal counsel to determine the legal requirements of your business and processes, and how to address them.
+
+### <a id="privacy-manifest-without-att"></a>Privacy manifest and apps without ATT
+
+The Tenjin SDK's privacy manifest lists `track.tenjin.com` as a tracking domain. iOS does not block the SDK when your app doesn't show the ATT prompt or the user denies it, and you don't need to switch to SKAdNetwork only. Call `connect` on every app launch: without ATT consent, Tenjin tracks installs, events and revenue with the IDFV.
 
 ## <a id="skadnetwork-and-conversion-value"></a> SKAdNetwork and Conversion value
 
@@ -902,6 +907,7 @@ You can enable/disable retrying and caching events and IAP when requests fail or
 [44]: #subscription-tracking
 [45]: #app-open-deeplink
 [46]: #google-odm
+[47]: #privacy-manifest-without-att
 [image-1]:	https://github.com/tenjin/tenjin-ios-sdk/blob/master/assets/ios_link_binary.png?raw=true "dashboard"
 [image-2]:	https://github.com/tenjin/tenjin-ios-sdk/raw/master/assets/ios_linker_flags.png?raw=true "dashboard"
 [image-3]:	https://s3.amazonaws.com/tenjin-instructions/sdk_live_open_events.png
